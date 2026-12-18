@@ -47,14 +47,14 @@ Assistente do Instituto de Computação da UFMT. Responde só com o que está no
 
 **[Renomeador de comprovantes](https://github.com/luizgsantos-dev/Renomear)** <sub>· Python</sub>
 
-Vigia uma pasta, lê comprovantes bancários em PDF do Itaú e do Inter, extrai data, recebedor e valor e arquiva cada arquivo renomeado no padrão da empresa. O que ele não reconhece vai para revisão sem travar a fila.
+Vigia uma pasta, lê comprovantes bancários em PDF do Itaú, do Inter e do Paggo, extrai data, recebedor e valor e arquiva cada arquivo renomeado no padrão da empresa. O que ele não reconhece vai para revisão sem travar a fila.
 
 `pdfplumber` `pytest` `PyInstaller`
 
 </td>
 <td width="50%" valign="top">
 
-**[Encurtador de links](https://github.com/luizgsantos-dev/Encurtador-de-Link-com-Qr-code)** <sub>· Python</sub>
+**[Encurtador de links](https://github.com/luizgsantos-dev/encurtador-links)** <sub>· Python</sub>
 
 Encurtador self-hosted com destino editável, QR code, montador de UTM e estatística de clique por dia, dispositivo e origem. Cada equipe só enxerga os links do próprio grupo.
 
