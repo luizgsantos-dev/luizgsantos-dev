@@ -106,7 +106,35 @@ Quase tudo o que faço na Vivart fica em repositórios privados. Alguns exemplos
 - **Portais internos** em TypeScript: envio de boletos por WhatsApp e e-mail com confirmação de recebimento, painel de desempenho de SDRs e corretores, disparos pela API oficial da Meta e central de links do marketing.
 - **App de totem** em Flutter para os empreendimentos, com pesquisa de satisfação do atendimento.
 - **Arena Vivart**, sistema de reservas da quadra de tênis do Shopping Estação Cuiabá.
-- **Automações em n8n**: rastreamento da origem dos leads, alerta de tempo de atendimento, atendimento com IA no WhatsApp e a governança da própria instância, que publiquei no [n8n-governanca](https://github.com/luizgsantos-dev/n8n-governanca).
+- **Automações em n8n**: rastreamento da origem dos leads, alerta de tempo de atendimento e a governança da própria instância, que publiquei no [n8n-governanca](https://github.com/luizgsantos-dev/n8n-governanca).
+
+#### Atendimento com IA no WhatsApp
+
+Dois agentes em produção, montados em n8n sobre o Chatwoot, com OpenAI, Postgres, RabbitMQ e MongoDB.
+
+**Ana, atendimento comercial dos leads da construtora**
+
+- **Entrada protegida:** recebe as mensagens pelo Agent Bot do Chatwoot, grava cada uma e passa por uma guarda anti-robô, que bloqueia contas automáticas por regras e frases configuráveis antes de a IA responder.
+- **Entende qualquer mensagem:** áudio é transcrito, imagem é descrita e documento vira texto. Espera alguns segundos para juntar a rajada de mensagens do cliente e responde uma vez só, vendo tudo.
+- **Responde com contexto:** catálogo dos empreendimentos (sem valores), ficha técnica, materiais, unidades disponíveis no ERP, as últimas mensagens da conversa e a origem do lead. A resposta sai em JSON; se o modelo principal falha, um modelo menor assume. Não envia se chegou mensagem nova enquanto pensava, e confere de novo antes de cada mensagem.
+- **Trava de valores:** a resposta passa por uma checagem que impede a IA de informar valores.
+- **Agenda a visita na própria conversa:** consulta o Google Agenda dos corretores do rodízio e as visitas já marcadas, escolhe o corretor livre com menos visitas, cria o evento com Meet e convite, e remarca ou cancela quando o cliente pede.
+- **Passa o lead ao corretor:** cria ou move o negócio no CRM (Facilita), atribui a conversa no Chatwoot, deixa nota privada e avisa corretor e gestor no WhatsApp. Se a passagem falha, tenta de novo e, no limite, avisa a equipe.
+- **Não deixa o lead esfriar:** follow-up em 20 min, 2 h e 23 h dentro da janela de 24 h do WhatsApp, sem mandar mensagem de madrugada, e a própria IA decide quando a conversa acabou. No agendamento, retoma quem parou de responder e, depois de 24 h sem visita, devolve o lead para a roleta ou para o próximo corretor do rodízio.
+- **Lembretes de visita:** no dia e uma hora antes, com o link do Meet ou o endereço, para o cliente e para o corretor.
+- **Repescagem de leads antigos:** campanhas em que a IA escreve uma mensagem diferente para cada perfil e objeção, confere se o número existe e se ninguém da equipe está atendendo, e classifica a resposta em seguir, passar ao SDR, encerrar ou tirar da lista (opt-out).
+- **Entrega rastreada:** confirmações de entrega e leitura do WhatsApp gravadas por mensagem.
+
+**Gio, atendimento dos hóspedes da Alugio (locação por temporada)**
+
+- **Conhece a reserva:** acha a reserva do hóspede (Stays, inclusive as de Airbnb e Booking pelo localizador), consulta ao vivo o status do pré-check-in na Magikey, a base de conhecimento do imóvel e uma memória por telefone, que lembra de estadias anteriores.
+- **Modo sombra antes de ir ao ar:** em vez de responder, deixa a sugestão como nota privada para a equipe comparar com o que respondeu. No modo ativo, para sozinho quando um atendente humano entra, quando o hóspede pede para não receber mensagens ou quando a conversa é pausada, e volta quando a conversa é resolvida.
+- **Escala para a equipe** quando não sabe, atribuindo a conversa ao time certo.
+- **Régua de pré-check-in:** de dois dias antes até o dia da chegada, das 8h às 21h, só para quem ainda não concluiu, com limite diário de envios para proteger o número e trava contra mensagem duplicada.
+- **Pesquisa de satisfação** depois do check-out: grava a nota, agradece e leva notas baixas para a equipe.
+- **Disponibilidade e preço** consultados ao vivo na Stays.
+- **Melhoria contínua:** toda semana compara o que a IA respondeu com o que a equipe respondeu depois e sugere novos itens para a base de conhecimento e ajustes no prompt. A IA sugere, a operação aprova.
+- **Vigia de falhas:** alerta por e-mail quando um fluxo falha e quando a OpenAI começa a errar sem derrubar nada.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divisor-escuro.svg">
