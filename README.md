@@ -82,6 +82,19 @@ Robô educacional open source da UFMT, com expressões em matriz de LED, leitor 
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+
+**[n8n-governanca](https://github.com/luizgsantos-dev/n8n-governanca)** <sub>· n8n</sub>
+
+Fluxos que mantêm em ordem uma instância de n8n com mais de 250 fluxos: varredura semanal de chaves e senhas digitadas fora das credenciais, documentação automática com IA, tags por área e função com revisão humana e acesso só de leitura à API para agentes via MCP.
+
+`n8n` `PostgreSQL` `OpenAI` `MCP`
+
+</td>
+<td width="50%" valign="top">
+</td>
+</tr>
 </table>
 
 Também tem o [swift-ios-labs](https://github.com/luizgsantos-dev/swift-ios-labs), com os experimentos em SwiftUI do Hackatruck (OCR com Vision, síntese de voz e LLM respondendo em JSON), e o [Blink](https://github.com/LucasLimaT/Blink), projeto final do programa, feito em equipe, em que integrei o modelo Core ML ao app.
@@ -93,7 +106,7 @@ Quase tudo o que faço na Vivart fica em repositórios privados. Alguns exemplos
 - **Portais internos** em TypeScript: envio de boletos por WhatsApp e e-mail com confirmação de recebimento, painel de desempenho de SDRs e corretores, disparos pela API oficial da Meta e central de links do marketing.
 - **App de totem** em Flutter para os empreendimentos, com pesquisa de satisfação do atendimento.
 - **Arena Vivart**, sistema de reservas da quadra de tênis do Shopping Estação Cuiabá.
-- **Automações em n8n**: rastreamento da origem dos leads, alerta de tempo de atendimento e atendimento com IA no WhatsApp.
+- **Automações em n8n**: rastreamento da origem dos leads, alerta de tempo de atendimento, atendimento com IA no WhatsApp e a governança da própria instância, que publiquei no [n8n-governanca](https://github.com/luizgsantos-dev/n8n-governanca).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divisor-escuro.svg">
